@@ -39,12 +39,16 @@ const schema = z.object({
   // dejó el backfill.
   naturaleza: z.string().min(1, 'Seleccione la naturaleza'),
   unidad_base: z.string().min(1, 'Seleccione la unidad base'),
-  peso_unitario_g: z.union([z.coerce.number().positive(), z.literal(''), z.null()]).optional(),
+  // Vacío viaja como null: el backend acepta float | None, no un string vacío.
+  peso_unitario_g: z.preprocess(
+    (v) => (v === '' || v == null ? null : Number(v)),
+    z.number({ message: 'Ingrese un número' }).positive().nullable(),
+  ),
   vendible: z.boolean().default(true),
 }).refine(
   // Un artículo contado por unidad necesita su peso: es la bisagra que traduce
   // kilos de masa en cantidad de bollos y al revés.
-  (data) => data.unidad_base !== 'UN' || (data.peso_unitario_g !== '' && data.peso_unitario_g != null),
+  (data) => data.unidad_base !== 'UN' || data.peso_unitario_g != null,
   { message: 'Ingrese el peso de una unidad', path: ['peso_unitario_g'] },
 );
 
