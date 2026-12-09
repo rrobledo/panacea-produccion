@@ -22,7 +22,7 @@
 
 - [x] 3.1 Endpoints de cierre y resumen, y `periodo` en los endpoints de costo (D7). Verificar con tests de API, incluido que un mes cerrado devuelve `cerrado: true` con las mismas claves que el cálculo en vivo.
 - [x] 3.2 README del backend: costeo por mes, cierre y reapertura. Verificar leyendo la sección.
-- [ ] 3.3 Correr la suite completa del backend. Verificar que no hay fallas nuevas.
+- [x] 3.3 Correr la suite completa del backend. Verificar que no hay fallas nuevas.
 
 ## 4. Frontend
 
