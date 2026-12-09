@@ -13,7 +13,6 @@ const schema = z.object({
   capacidad_unidad: z.string().min(1, 'Seleccione la unidad'),
   minutos_setup: z.coerce.number().min(0).default(0),
   minutos_limpieza: z.coerce.number().min(0).default(0),
-  tarifa_hora: z.coerce.number().min(0).default(0),
   area: z.string().min(1),
   estado: z.string().min(1),
   turno_desde: z.string().optional().nullable(),
@@ -25,7 +24,7 @@ export const MaquinaForm = ({ initialData, onSubmit, onCancel, saving }) => {
     resolver: zodResolver(schema),
     defaultValues: {
       codigo: '', nombre: '', tipo: 'AMASADORA', capacidad: '', capacidad_unidad: 'KG',
-      minutos_setup: 0, minutos_limpieza: 0, tarifa_hora: 0, area: 'Panaderia', estado: 'ACTIVA',
+      minutos_setup: 0, minutos_limpieza: 0, area: 'Panaderia', estado: 'ACTIVA',
       turno_desde: '04:00', turno_hasta: '10:00',
       ...initialData,
     },
@@ -68,9 +67,6 @@ export const MaquinaForm = ({ initialData, onSubmit, onCancel, saving }) => {
           </Field>
           <Field label="Minutos de limpieza" hint="Después de cada uso" size="xs">
             <input {...register('minutos_limpieza')} type="number" min="0" className="form-input" />
-          </Field>
-          <Field label="Tarifa por hora" hint="Para el costeo por rama" size="sm">
-            <input {...register('tarifa_hora')} type="number" step="any" min="0" className="form-input" />
           </Field>
           <Field label="Área" required size="sm">
             <select {...register('area')} className="form-select">

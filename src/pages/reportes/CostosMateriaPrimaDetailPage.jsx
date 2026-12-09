@@ -42,7 +42,7 @@ export const CostosMateriaPrimaDetailPage = () => {
           <Stat label="Precio Actual" value={formatCurrencyARS(data?.precio_actual)} />
           <Stat label="Costo MP" value={formatCurrencyARS(data?.costo_unitario_mp)} />
           <Stat label="Costo MO" value={formatCurrencyARS(data?.costo_unitario_mo)} />
-          <Stat label="Costo Máquina" value={formatCurrencyARS(data?.costo_unitario_maquina)} />
+          <Stat label="Costo de fábrica (CIF)" value={formatCurrencyARS(data?.costo_unitario_fab)} />
           <Stat label="Margen Utilidad MP" value={formatPercent(data?.margen_utilidad)} />
           <Stat label="Costo Lote Producción" value={formatCurrencyARS(data?.costo_lote_mp)} />
           <Stat label="Venta Estimada Mensual" value={formatCurrencyARS(data?.venta_estimada_mensual)} />

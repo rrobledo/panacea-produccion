@@ -26,8 +26,8 @@ const Detalle = ({ articulo, onClose }) => {
               <div style={{ fontSize: 18, fontWeight: 600 }}>{formatCurrencyARS(data.costo_mano_obra)}</div>
             </div>
             <div>
-              <div className="page-subtitle">Máquina</div>
-              <div style={{ fontSize: 18, fontWeight: 600 }}>{formatCurrencyARS(data.costo_maquina)}</div>
+              <div className="page-subtitle">Costo de fábrica (CIF)</div>
+              <div style={{ fontSize: 18, fontWeight: 600 }}>{formatCurrencyARS(data.costo_cif)}</div>
             </div>
             <div>
               <div className="page-subtitle">Costo unitario</div>
@@ -90,7 +90,7 @@ export const CosteoGrafoPage = () => {
     { accessorKey: 'unidad_base', header: 'Unidad' },
     { id: 'mp', header: 'Insumos', cell: ({ row }) => formatCurrencyARS(row.original.costo_insumos) },
     { id: 'mo', header: 'Mano de obra', cell: ({ row }) => formatCurrencyARS(row.original.costo_mano_obra) },
-    { id: 'maq', header: 'Máquina', cell: ({ row }) => formatCurrencyARS(row.original.costo_maquina) },
+    { id: 'cif', header: 'Costo de fábrica (CIF)', cell: ({ row }) => formatCurrencyARS(row.original.costo_cif) },
     {
       id: 'unitario', header: 'Costo unitario',
       cell: ({ row }) => (

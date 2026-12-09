@@ -50,6 +50,8 @@ const NAV = [
   {
     label: 'Configuración de costos', icon: Settings, children: [
       { label: 'Mano de obra', to: '/configuracion-costos/mano-obra' },
+      { label: 'Costos de fábrica', to: '/configuracion-costos/cif' },
+      { label: 'Bienes y depreciación', to: '/configuracion-costos/bienes' },
     ]
   },
 ];
