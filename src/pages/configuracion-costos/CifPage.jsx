@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Pencil, Plus, Save } from 'lucide-react';
 import { PageLoader, ErrorState, Field, Modal } from '../../components/ui';
+import { AvisoMesCerrado, SoloLectura } from '../../components/costos/MesCostos';
+import { useEstadoMes } from '../../components/costos/useEstadoMes';
 import { useFetch, useList, useMutation } from '../../hooks';
 import { api } from '../../services/api';
 import { useToast } from '../../context/ToastContext';
@@ -214,6 +216,7 @@ export const CifPage = () => {
   const [editando, setEditando] = useState(undefined);
   const { data, loading, error, refetch } = useFetch(`/costos/configuracion/cif?periodo=${periodo}`);
   const mes = guardado && guardado.periodo.startsWith(periodo) ? guardado : data;
+  const { cerrado } = useEstadoMes(periodo);
 
   return (
     <div>
@@ -230,9 +233,11 @@ export const CifPage = () => {
         />
       </div>
 
+      <AvisoMesCerrado visible={cerrado} />
       {loading && !mes && <PageLoader />}
       {error && <ErrorState message={getErrorMessage(error)} onRetry={refetch} />}
       {mes && !error && !loading && (
+        <SoloLectura activo={cerrado}>
         <CifForm
           key={mes === guardado ? `guardado-${JSON.stringify(guardado)}` : JSON.stringify(mes)}
           data={mes}
@@ -240,6 +245,7 @@ export const CifPage = () => {
           onGuardado={setGuardado}
           onEditarItem={setEditando}
         />
+        </SoloLectura>
       )}
       {editando !== undefined && (
         <ItemModal

@@ -3,21 +3,19 @@ import { DataGrid } from '../../components/grid/DataGrid';
 import { ErrorState } from '../../components/ui';
 import { useFetch } from '../../hooks';
 import { formatCurrencyARS } from '../../utils/format';
-import { MESES_CON_TODOS } from './constants';
+import { MesSelector } from '../../components/costos/MesCostos';
+import { mesActual } from '../configuracion-costos/manoObra';
 import { getErrorMessage } from '../../utils/errorMessage';
 
 const money = { cell: ({ getValue }) => formatCurrencyARS(getValue()) };
 
 export const EstimacionesPage = () => {
-  const [mes, setMes] = useState(0);
-  const { data, loading, error, refetch } = useFetch('/costos/precio_productos', { mes: mes || undefined });
+  // El mes fija el plan y el costo (cierre-mensual-costos D7).
+  const [periodo, setPeriodo] = useState(mesActual);
+  const { data, loading, error, refetch } = useFetch(`/costos/precio_productos?periodo=${periodo}`);
+  const cerrado = (data || []).some(f => f.cerrado);
 
-  const applyFilter = (value) => {
-    setMes(value);
-    refetch({ mes: value || undefined });
-  };
-
-  if (error) return <ErrorState message={getErrorMessage(error)} onRetry={() => applyFilter(mes)} />;
+  if (error) return <ErrorState message={getErrorMessage(error)} onRetry={refetch} />;
 
   const columns = [
     { accessorKey: 'producto_nombre', header: 'Producto' },
@@ -41,17 +39,7 @@ export const EstimacionesPage = () => {
           <div className="page-title">Estimaciones</div>
           <div className="page-subtitle">Costos y precios estimados por producto</div>
         </div>
-      </div>
-
-      <div className="card" style={{ marginBottom: 16 }}>
-        <div className="card-body form-row">
-          <div className="form-group field-w-md">
-            <label className="form-label">Mes</label>
-            <select className="form-select" value={mes} onChange={e => applyFilter(Number(e.target.value))}>
-              {MESES_CON_TODOS.map(m => <option key={m.value} value={m.value}>{m.label}</option>)}
-            </select>
-          </div>
-        </div>
+        <MesSelector periodo={periodo} onChange={setPeriodo} cerrado={cerrado} />
       </div>
 
       <DataGrid columns={columns} data={data || []} loading={loading} title="Estimaciones" showExport emptyText="No hay estimaciones disponibles" />

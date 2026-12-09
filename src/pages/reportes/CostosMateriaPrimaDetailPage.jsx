@@ -1,4 +1,6 @@
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { MesSelector } from '../../components/costos/MesCostos';
+import { mesActual } from '../configuracion-costos/manoObra';
 import { PageLoader, ErrorState } from '../../components/ui';
 import { useFetch } from '../../hooks';
 import { formatCurrencyARS, formatPercent } from '../../utils/format';
@@ -14,7 +16,9 @@ const Stat = ({ label, value }) => (
 export const CostosMateriaPrimaDetailPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { data, loading, error, refetch } = useFetch(`/costos/costos_materia_prima/${id}`);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const periodo = searchParams.get('periodo') || mesActual();
+  const { data, loading, error, refetch } = useFetch(`/costos/costos_materia_prima/${id}?periodo=${periodo}`);
 
   if (loading) return <PageLoader />;
   if (error) return <ErrorState message={getErrorMessage(error)} onRetry={refetch} />;
@@ -32,7 +36,10 @@ export const CostosMateriaPrimaDetailPage = () => {
               : 'Detalle de costo de materia prima'}
           </div>
         </div>
-        <button className="btn btn-secondary btn-sm" onClick={() => navigate('/reportes/costo-materia-prima')}>Volver</button>
+        <div className="flex items-center gap-2">
+          <MesSelector periodo={periodo} onChange={p => setSearchParams({ periodo: p })} cerrado={data?.cerrado} />
+          <button className="btn btn-secondary btn-sm" onClick={() => navigate('/reportes/costo-materia-prima')}>Volver</button>
+        </div>
       </div>
 
       <div className="card" style={{ marginBottom: 16 }}>

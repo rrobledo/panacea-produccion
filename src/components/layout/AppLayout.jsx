@@ -54,6 +54,7 @@ const NAV = [
       { label: 'Costos de fábrica', to: '/configuracion-costos/cif' },
       { label: 'Bienes y depreciación', to: '/configuracion-costos/bienes' },
       { label: 'Parámetros', to: '/configuracion-costos/parametros' },
+      { label: 'Cierre del mes', to: '/configuracion-costos/cierre' },
     ]
   },
 ];

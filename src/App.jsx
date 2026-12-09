@@ -25,6 +25,7 @@ import { ManoObraPage } from './pages/configuracion-costos/ManoObraPage';
 import { CifPage } from './pages/configuracion-costos/CifPage';
 import { BienesPage } from './pages/configuracion-costos/BienesPage';
 import { ParametrosPage } from './pages/configuracion-costos/ParametrosPage';
+import { CierreMesPage } from './pages/configuracion-costos/CierreMesPage';
 import { PreciosSugeridosPage } from './pages/reportes/PreciosSugeridosPage';
 import { MaquinariaPage } from './pages/maquinaria/MaquinariaPage';
 import { MaquinaCreatePage } from './pages/maquinaria/MaquinaCreatePage';
@@ -115,6 +116,7 @@ function App() {
                     <Route path="/configuracion-costos/cif" element={<CifPage />} />
                     <Route path="/configuracion-costos/bienes" element={<BienesPage />} />
                     <Route path="/configuracion-costos/parametros" element={<ParametrosPage />} />
+                    <Route path="/configuracion-costos/cierre" element={<CierreMesPage />} />
                     <Route path="/reportes/precios-sugeridos" element={<PreciosSugeridosPage />} />
                     <Route path="/maquinaria"             element={<MaquinariaPage />} />
                     <Route path="/maquinaria/create"      element={<MaquinaCreatePage />} />

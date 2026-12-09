@@ -39,6 +39,7 @@
   - `pct_fabrica`, `pct_locales`
   - `costo_hora_mo`, `tasa_cif_hora`
   - `detalle_insumos` (JSONB), `pendientes` (JSONB)
+  - `resultado` (JSONB): la respuesta completa del costo, para que un mes cerrado devuelva las mismas claves que el cálculo en vivo
   - `motor` (`CLASICO` / `GRAFO`)
 
   Todo por unidad.

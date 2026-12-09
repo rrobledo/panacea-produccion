@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Plus, Save } from 'lucide-react';
 import { PageLoader, ErrorState, Field } from '../../components/ui';
+import { AvisoMesCerrado, SoloLectura } from '../../components/costos/MesCostos';
+import { useEstadoMes } from '../../components/costos/useEstadoMes';
 import { useFetch, useMutation } from '../../hooks';
 import { api } from '../../services/api';
 import { useToast } from '../../context/ToastContext';
@@ -174,6 +176,7 @@ export const ManoObraPage = () => {
   const [guardado, setGuardado] = useState(null);
   const { data, loading, error, refetch } = useFetch(`/costos/configuracion/mano-obra?periodo=${periodo}`);
   const mes = guardado && guardado.periodo.startsWith(periodo) ? guardado : data;
+  const { cerrado } = useEstadoMes(periodo);
 
   return (
     <div>
@@ -190,15 +193,18 @@ export const ManoObraPage = () => {
         />
       </div>
 
+      <AvisoMesCerrado visible={cerrado} />
       {loading && !mes && <PageLoader />}
       {error && <ErrorState message={getErrorMessage(error)} onRetry={refetch} />}
       {mes && !error && !loading && (
+        <SoloLectura activo={cerrado}>
         <ManoObraForm
           key={mes === guardado ? `guardado-${JSON.stringify(guardado)}` : `${mes.periodo}`}
           data={mes}
           periodo={periodo}
           onGuardado={setGuardado}
         />
+        </SoloLectura>
       )}
     </div>
   );

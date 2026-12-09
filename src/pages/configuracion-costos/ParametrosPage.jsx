@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Plus, Save, Trash2 } from 'lucide-react';
 import { PageLoader, ErrorState, Field } from '../../components/ui';
+import { AvisoMesCerrado, SoloLectura } from '../../components/costos/MesCostos';
+import { useEstadoMes } from '../../components/costos/useEstadoMes';
 import { useFetch, useMutation } from '../../hooks';
 import { api } from '../../services/api';
 import { useToast } from '../../context/ToastContext';
@@ -186,6 +188,7 @@ export const ParametrosPage = () => {
   const { data, loading, error, refetch } = useFetch(`/costos/configuracion/parametros?periodo=${periodo}`);
   const mes = guardado && guardado.periodo.startsWith(periodo) ? guardado : data;
   const key = mes ? JSON.stringify(mes) : '';
+  const { cerrado } = useEstadoMes(periodo);
 
   return (
     <div>
@@ -200,11 +203,14 @@ export const ParametrosPage = () => {
         />
       </div>
 
+      <AvisoMesCerrado visible={cerrado} />
       {loading && !mes && <PageLoader />}
       {error && <ErrorState message={getErrorMessage(error)} onRetry={refetch} />}
       {mes && !error && !loading && (
         <>
-          <ParametrosForm key={`p-${key}`} data={mes} periodo={periodo} onGuardado={setGuardado} />
+          <SoloLectura activo={cerrado}>
+            <ParametrosForm key={`p-${key}`} data={mes} periodo={periodo} onGuardado={setGuardado} />
+          </SoloLectura>
           <OverridesForm key={`o-${key}`} data={mes} periodo={periodo} onGuardado={setGuardado} />
         </>
       )}

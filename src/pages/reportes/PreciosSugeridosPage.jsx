@@ -1,4 +1,7 @@
+import { useState } from 'react';
 import { AlertTriangle } from 'lucide-react';
+import { MesSelector } from '../../components/costos/MesCostos';
+import { mesActual } from '../configuracion-costos/manoObra';
 import { DataGrid } from '../../components/grid/DataGrid';
 import { ErrorState } from '../../components/ui';
 import { useFetch } from '../../hooks';
@@ -19,12 +22,14 @@ const Diferencia = ({ value }) => {
 const precioLocal = (precio) => (precio == null ? '—' : formatCurrencyARS(precio));
 
 export const PreciosSugeridosPage = () => {
-  const { data, loading, error, refetch } = useFetch('/costos/precios-sugeridos');
+  const [periodo, setPeriodo] = useState(mesActual);
+  const { data, loading, error, refetch } = useFetch(`/costos/precios-sugeridos?periodo=${periodo}`);
 
   if (error) return <ErrorState message={getErrorMessage(error)} onRetry={refetch} />;
 
   const filas = data || [];
   const debajo = filas.filter(f => f.debajo_sugerido).length;
+  const cerrado = filas.some(f => f.cerrado);
 
   const columns = [
     {
@@ -68,6 +73,7 @@ export const PreciosSugeridosPage = () => {
             {debajo > 0 && <> · <strong style={{ color: 'var(--danger)' }}>{debajo} producto(s) por debajo del sugerido</strong></>}
           </div>
         </div>
+        <MesSelector periodo={periodo} onChange={setPeriodo} cerrado={cerrado} />
       </div>
       <DataGrid
         columns={columns} data={filas} loading={loading} rowKey="producto_id"
