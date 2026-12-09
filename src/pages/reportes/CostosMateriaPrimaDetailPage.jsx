@@ -28,7 +28,7 @@ export const CostosMateriaPrimaDetailPage = () => {
           <div className="page-title">{data?.producto_nombre}</div>
           <div className="page-subtitle">
             {data?.costeo_por_capas
-              ? 'Costo en dos capas: el semielaborado entra ya calculado, no aplanado a insumos'
+              ? 'Costo por procesos: cada insumo con su incidencia, aunque esté dentro de una masa'
               : 'Detalle de costo de materia prima'}
           </div>
         </div>
@@ -44,10 +44,35 @@ export const CostosMateriaPrimaDetailPage = () => {
           <Stat label="Costo MO" value={formatCurrencyARS(data?.costo_unitario_mo)} />
           <Stat label="Costo de fábrica (CIF)" value={formatCurrencyARS(data?.costo_unitario_fab)} />
           <Stat label="Margen Utilidad MP" value={formatPercent(data?.margen_utilidad)} />
+          <Stat label="Costo Empaque" value={formatCurrencyARS(data?.costo_unitario_empaque)} />
+          <Stat
+            label={`Merma general (${formatPercent(data?.pct_merma_general)})`}
+            value={formatCurrencyARS(data?.costo_unitario_merma)}
+          />
           <Stat label="Costo Lote Producción" value={formatCurrencyARS(data?.costo_lote_mp)} />
           <Stat label="Venta Estimada Mensual" value={formatCurrencyARS(data?.venta_estimada_mensual)} />
           <Stat label="Costo Estimado Mensual" value={formatCurrencyARS(data?.costo_estimado_mensual)} />
           <Stat label="Utilidad Mensual" value={formatPercent(data?.utilidad_mensual)} />
+        </div>
+      </div>
+
+      {/* costo-fabrica-y-precios-sugeridos: costo completo y precios, por unidad y sin IVA salvo indicación. */}
+      <div className="card" style={{ marginBottom: 16 }}>
+        <div className="card-header"><h3 className="card-title">Costo de fábrica y precios sugeridos</h3></div>
+        <div className="card-body grid-3">
+          <Stat label="Costo de fábrica" value={formatCurrencyARS(data?.costo_unitario_fabrica)} />
+          <Stat
+            label={`Precio de fábrica (+${formatPercent(data?.pct_fabrica)})`}
+            value={formatCurrencyARS(data?.precio_fabrica)}
+          />
+          <Stat
+            label={`Precio sugerido local (+${formatPercent(data?.pct_locales)})`}
+            value={formatCurrencyARS(data?.precio_local_sugerido)}
+          />
+          <Stat
+            label={`Precio sugerido local con IVA (${formatPercent(data?.pct_iva)})`}
+            value={formatCurrencyARS(data?.precio_local_sugerido_iva)}
+          />
         </div>
       </div>
 
@@ -82,6 +107,9 @@ export const CostosMateriaPrimaDetailPage = () => {
                     {d.insumo_nombre}
                     {d.tipo === 'SEMIELABORADO' && (
                       <span className="badge badge-warning" style={{ marginLeft: 8 }}>Semielaborado</span>
+                    )}
+                    {d.categoria === 'EMPAQUE' && (
+                      <span className="badge badge-primary" style={{ marginLeft: 8 }}>Empaque</span>
                     )}
                   </td>
                   <td>{d.cantidad}</td>

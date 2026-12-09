@@ -3,7 +3,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Save, X } from 'lucide-react';
 import { Field } from '../../components/ui';
-import { UNIDADES_MEDIDA } from './constants';
+import { CATEGORIAS_INSUMO, UNIDADES_MEDIDA } from './constants';
 import { formatPrecioUnitario } from '../../utils/format';
 
 const schema = z.object({
@@ -17,6 +17,7 @@ const schema = z.object({
     .gt(0, 'La presentación debe ser mayor que cero'),
   // Precio de la presentación, no de una unidad.
   precio: z.coerce.number({ message: 'Ingrese el precio' }),
+  categoria: z.enum(['MATERIA_PRIMA', 'EMPAQUE']),
 });
 
 const precioUnitario = (precio, presentacion) => {
@@ -29,7 +30,7 @@ export const InsumoForm = ({ initialData, onSubmit, onCancel, saving }) => {
   const { register, handleSubmit, control, formState: { errors } } = useForm({
     resolver: zodResolver(schema),
     defaultValues: {
-      nombre: '', cantidad: '', unidad_medida: '', precio: '',
+      nombre: '', cantidad: '', unidad_medida: '', precio: '', categoria: 'MATERIA_PRIMA',
       ...initialData,
       // Un insumo sin presentación llega con null: se deja vacío para que la carguen.
       presentacion_cantidad: initialData?.presentacion_cantidad ?? '',
@@ -65,6 +66,11 @@ export const InsumoForm = ({ initialData, onSubmit, onCancel, saving }) => {
             <select {...register('unidad_medida')} className={`form-select ${errors.unidad_medida ? 'error' : ''}`}>
               <option value="">Seleccione unidad</option>
               {UNIDADES_MEDIDA.map(u => <option key={u.value} value={u.value}>{u.label}</option>)}
+            </select>
+          </Field>
+          <Field label="Categoría" required size="sm" hint="El empaque se informa aparte y no lleva merma">
+            <select {...register('categoria')} className="form-select">
+              {CATEGORIAS_INSUMO.map(c => <option key={c.value} value={c.value}>{c.label}</option>)}
             </select>
           </Field>
           <Field label="Presentación" required error={errors.presentacion_cantidad?.message} size="sm">

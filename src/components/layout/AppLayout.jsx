@@ -45,6 +45,7 @@ const NAV = [
       { label: 'Ventas', to: '/reportes/ventas' },
       { label: 'Precio Productos', to: '/reportes/precio-productos' },
       { label: 'Estimaciones', to: '/reportes/estimaciones' },
+      { label: 'Precios sugeridos', to: '/reportes/precios-sugeridos' },
     ]
   },
   {
@@ -52,6 +53,7 @@ const NAV = [
       { label: 'Mano de obra', to: '/configuracion-costos/mano-obra' },
       { label: 'Costos de fábrica', to: '/configuracion-costos/cif' },
       { label: 'Bienes y depreciación', to: '/configuracion-costos/bienes' },
+      { label: 'Parámetros', to: '/configuracion-costos/parametros' },
     ]
   },
 ];

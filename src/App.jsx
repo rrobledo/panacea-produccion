@@ -24,6 +24,8 @@ import { CentrosTrabajoPage } from './pages/costeo/CentrosTrabajoPage';
 import { ManoObraPage } from './pages/configuracion-costos/ManoObraPage';
 import { CifPage } from './pages/configuracion-costos/CifPage';
 import { BienesPage } from './pages/configuracion-costos/BienesPage';
+import { ParametrosPage } from './pages/configuracion-costos/ParametrosPage';
+import { PreciosSugeridosPage } from './pages/reportes/PreciosSugeridosPage';
 import { MaquinariaPage } from './pages/maquinaria/MaquinariaPage';
 import { MaquinaCreatePage } from './pages/maquinaria/MaquinaCreatePage';
 import { MaquinaEditPage } from './pages/maquinaria/MaquinaEditPage';
@@ -112,6 +114,8 @@ function App() {
                     <Route path="/configuracion-costos/mano-obra" element={<ManoObraPage />} />
                     <Route path="/configuracion-costos/cif" element={<CifPage />} />
                     <Route path="/configuracion-costos/bienes" element={<BienesPage />} />
+                    <Route path="/configuracion-costos/parametros" element={<ParametrosPage />} />
+                    <Route path="/reportes/precios-sugeridos" element={<PreciosSugeridosPage />} />
                     <Route path="/maquinaria"             element={<MaquinariaPage />} />
                     <Route path="/maquinaria/create"      element={<MaquinaCreatePage />} />
                     <Route path="/maquinaria/:id/edit"    element={<MaquinaEditPage />} />

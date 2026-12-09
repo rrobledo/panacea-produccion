@@ -7,6 +7,7 @@ import { api } from '../../services/api';
 import { useToast } from '../../context/ToastContext';
 import { formatCurrencyARS, formatPrecioUnitario } from '../../utils/format';
 import { getErrorMessage } from '../../utils/errorMessage';
+import { CATEGORIAS_INSUMO } from './constants';
 
 export const InsumosPage = () => {
   const navigate = useNavigate();
@@ -49,6 +50,10 @@ export const InsumosPage = () => {
           )}
         </span>
       ),
+    },
+    {
+      accessorKey: 'categoria', header: 'Categoría',
+      cell: ({ getValue }) => CATEGORIAS_INSUMO.find(c => c.value === getValue())?.label || getValue(),
     },
     { accessorKey: 'unidad_medida', header: 'Unidad de Medida' },
     {
