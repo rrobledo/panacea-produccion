@@ -3,6 +3,18 @@ export const formatCurrencyARS = (value) => {
   return n.toLocaleString('es-AR', { style: 'currency', currency: 'ARS' });
 };
 
+/**
+ * Precio de una unidad de medida de un insumo (un gramo, un mililitro): puede
+ * ser una fracción de peso, así que se muestran hasta 4 decimales. Sin valor
+ * (insumo sin presentación) devuelve "Sin presentación".
+ */
+export const formatPrecioUnitario = (value) => {
+  if (value == null || Number.isNaN(Number(value))) return 'Sin presentación';
+  return Number(value).toLocaleString('es-AR', {
+    style: 'currency', currency: 'ARS', minimumFractionDigits: 2, maximumFractionDigits: 4,
+  });
+};
+
 export const formatPercent = (value) => {
   const n = Number(value ?? 0);
   return `${n.toLocaleString('es-AR', { maximumFractionDigits: 2 })}%`;

@@ -5,7 +5,7 @@ import { PageLoader, ErrorState, ConfirmDialog } from '../../components/ui';
 import { useList, useMutation, useConfirm } from '../../hooks';
 import { api } from '../../services/api';
 import { useToast } from '../../context/ToastContext';
-import { formatCurrencyARS } from '../../utils/format';
+import { formatCurrencyARS, formatPrecioUnitario } from '../../utils/format';
 import { getErrorMessage } from '../../utils/errorMessage';
 
 export const InsumosPage = () => {
@@ -32,11 +32,23 @@ export const InsumosPage = () => {
 
   const columns = [
     { accessorKey: 'nombre', header: 'Nombre' },
-    { accessorKey: 'cantidad', header: 'Cantidad' },
+    { accessorKey: 'unidad_medida', header: 'Unidad de Medida' },
+    {
+      accessorKey: 'presentacion_cantidad', header: 'Presentación',
+      cell: ({ getValue }) => (getValue() == null ? '—' : Number(getValue()).toLocaleString('es-AR')),
+    },
+    { accessorKey: 'precio', header: 'Precio', cell: ({ getValue }) => formatCurrencyARS(getValue()) },
+    {
+      accessorKey: 'precio_unitario', header: 'Precio unitario',
+      cell: ({ getValue }) => (
+        getValue() == null
+          ? <span className="text-danger">Sin presentación</span>
+          : formatPrecioUnitario(getValue())
+      ),
+    },
+    { accessorKey: 'cantidad', header: 'Stock' },
     { accessorKey: 'comprometido', header: 'Comprometido' },
     { accessorKey: 'disponible', header: 'Disponible' },
-    { accessorKey: 'unidad_medida', header: 'Unidad de Medida' },
-    { accessorKey: 'precio', header: 'Precio', cell: ({ getValue }) => formatCurrencyARS(getValue()) },
     {
       id: 'actions', header: '',
       cell: ({ row }) => (

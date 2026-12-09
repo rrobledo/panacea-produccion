@@ -1,22 +1,44 @@
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Save, X } from 'lucide-react';
 import { Field } from '../../components/ui';
 import { UNIDADES_MEDIDA } from './constants';
+import { formatPrecioUnitario } from '../../utils/format';
 
 const schema = z.object({
   nombre: z.string().min(1, 'Ingrese el nombre del insumo'),
-  cantidad: z.coerce.number({ message: 'Ingrese la cantidad' }),
+  // Stock: ningún costo lo usa.
+  cantidad: z.coerce.number({ message: 'Ingrese el stock' }),
   unidad_medida: z.string().min(1, 'Seleccione la unidad'),
+  // Unidades que trae la presentación de compra (una bolsa de 25000 GR).
+  presentacion_cantidad: z.coerce
+    .number({ message: 'Ingrese la presentación' })
+    .gt(0, 'La presentación debe ser mayor que cero'),
+  // Precio de la presentación, no de una unidad.
   precio: z.coerce.number({ message: 'Ingrese el precio' }),
 });
 
+const precioUnitario = (precio, presentacion) => {
+  const p = Number(precio);
+  const q = Number(presentacion);
+  return q > 0 && Number.isFinite(p) ? p / q : null;
+};
+
 export const InsumoForm = ({ initialData, onSubmit, onCancel, saving }) => {
-  const { register, handleSubmit, formState: { errors } } = useForm({
+  const { register, handleSubmit, control, formState: { errors } } = useForm({
     resolver: zodResolver(schema),
-    defaultValues: { nombre: '', cantidad: '', unidad_medida: '', precio: '', ...initialData },
+    defaultValues: {
+      nombre: '', cantidad: '', unidad_medida: '', precio: '',
+      ...initialData,
+      // Un insumo sin presentación llega con null: se deja vacío para que la carguen.
+      presentacion_cantidad: initialData?.presentacion_cantidad ?? '',
+    },
   });
+  const [unidad, precio, presentacion] = useWatch({
+    control, name: ['unidad_medida', 'precio', 'presentacion_cantidad'],
+  });
+  const unitario = precioUnitario(precio, presentacion);
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
@@ -31,7 +53,7 @@ export const InsumoForm = ({ initialData, onSubmit, onCancel, saving }) => {
           <Field label="Nombre" required error={errors.nombre?.message}>
             <input {...register('nombre')} className={`form-input ${errors.nombre ? 'error' : ''}`} placeholder="Nombre del insumo" />
           </Field>
-          <Field label="Cantidad" required error={errors.cantidad?.message} size="sm">
+          <Field label="Stock" required error={errors.cantidad?.message} size="sm">
             <input
               {...register('cantidad')}
               type="number"
@@ -45,8 +67,27 @@ export const InsumoForm = ({ initialData, onSubmit, onCancel, saving }) => {
               {UNIDADES_MEDIDA.map(u => <option key={u.value} value={u.value}>{u.label}</option>)}
             </select>
           </Field>
-          <Field label="Precio" required error={errors.precio?.message} size="sm">
+          <Field label="Presentación" required error={errors.presentacion_cantidad?.message} size="sm">
+            <input
+              {...register('presentacion_cantidad')}
+              type="number"
+              step="any"
+              min="0"
+              className={`form-input ${errors.presentacion_cantidad ? 'error' : ''}`}
+              placeholder={unidad ? `${unidad} por presentación` : 'Unidades por presentación'}
+            />
+          </Field>
+          <Field label="Precio de la presentación" required error={errors.precio?.message} size="sm">
             <input {...register('precio')} type="number" step="0.01" className={`form-input ${errors.precio ? 'error' : ''}`} placeholder="0.00" />
+          </Field>
+          <Field label={unidad ? `Precio unitario (por ${unidad})` : 'Precio unitario'} size="sm">
+            <input
+              className="form-input"
+              value={unitario == null ? '—' : formatPrecioUnitario(unitario)}
+              readOnly
+              tabIndex={-1}
+              style={{ background: 'var(--gray-50)' }}
+            />
           </Field>
         </div>
         <div className="card-footer">
