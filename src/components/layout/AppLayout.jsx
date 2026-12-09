@@ -4,7 +4,7 @@ import { useAuth } from '../../context/AuthContext';
 import {
   LayoutDashboard, FileText,
   LogOut, Menu, X, ChevronDown, Bell, Search,
-  Package, ClipboardList, ChevronRight, Truck, Factory, MapPin, Link2
+  Package, ClipboardList, ChevronRight, Truck, Factory, MapPin, Link2, Settings
 } from 'lucide-react';
 import './layout.css';
 
@@ -45,6 +45,11 @@ const NAV = [
       { label: 'Ventas', to: '/reportes/ventas' },
       { label: 'Precio Productos', to: '/reportes/precio-productos' },
       { label: 'Estimaciones', to: '/reportes/estimaciones' },
+    ]
+  },
+  {
+    label: 'Configuración de costos', icon: Settings, children: [
+      { label: 'Mano de obra', to: '/configuracion-costos/mano-obra' },
     ]
   },
 ];

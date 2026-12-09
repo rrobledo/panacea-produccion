@@ -21,6 +21,7 @@ import { ProcesosPage } from './pages/procesos/ProcesosPage';
 import { StockArticulosPage } from './pages/stock-articulos/StockArticulosPage';
 import { CosteoGrafoPage } from './pages/costeo/CosteoGrafoPage';
 import { CentrosTrabajoPage } from './pages/costeo/CentrosTrabajoPage';
+import { ManoObraPage } from './pages/configuracion-costos/ManoObraPage';
 import { MaquinariaPage } from './pages/maquinaria/MaquinariaPage';
 import { MaquinaCreatePage } from './pages/maquinaria/MaquinaCreatePage';
 import { MaquinaEditPage } from './pages/maquinaria/MaquinaEditPage';
@@ -106,6 +107,7 @@ function App() {
                     <Route path="/stock-articulos"        element={<StockArticulosPage />} />
                     <Route path="/costeo-grafo"           element={<CosteoGrafoPage />} />
                     <Route path="/centros-trabajo"        element={<CentrosTrabajoPage />} />
+                    <Route path="/configuracion-costos/mano-obra" element={<ManoObraPage />} />
                     <Route path="/maquinaria"             element={<MaquinariaPage />} />
                     <Route path="/maquinaria/create"      element={<MaquinaCreatePage />} />
                     <Route path="/maquinaria/:id/edit"    element={<MaquinaEditPage />} />

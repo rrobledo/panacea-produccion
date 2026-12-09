@@ -55,7 +55,7 @@ export const CostosMateriaPrimaDetailPage = () => {
         <div className="card" style={{ marginBottom: 16, borderLeft: '3px solid var(--warning, #B26B15)' }}>
           <div className="card-body">
             <p style={{ marginTop: 0 }}>
-              El costo por capas no se pudo calcular y se muestra el cálculo anterior. Falta esto:
+              El costo puede estar incompleto. Falta esto:
             </p>
             <ul style={{ margin: 0, paddingLeft: '1.2em' }}>
               {data.pendientes_costeo.map((p, i) => <li key={i}>{p}</li>)}

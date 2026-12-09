@@ -1,14 +1,15 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { PageLoader, ErrorState } from '../../components/ui';
 import { useList, useMutation } from '../../hooks';
 import { api } from '../../services/api';
 import { useToast } from '../../context/ToastContext';
 import { getErrorMessage } from '../../utils/errorMessage';
+import { formatCurrencyARS } from '../../utils/format';
 
-// Sin tarifa por centro no hay costo de mano de obra real: hoy
-// `costo_unitario_mo` aparece en los reportes sin ninguna fuente que lo
-// alimente. Ver design.md D14 y la pregunta abierta sobre quién carga estas
-// tarifas y cada cuánto se revisan.
+// mano-obra-configurable (D4): la tarifa ya no se carga por centro. Es el costo
+// por hora de la planta del mes en curso, que sale de Configuración de costos →
+// Mano de obra, y se muestra de solo lectura.
 
 export const CentrosTrabajoPage = () => {
   const toast = useToast();
@@ -36,7 +37,7 @@ export const CentrosTrabajoPage = () => {
         <div className="page-header-left">
           <div className="page-title">Centros de Trabajo</div>
           <div className="page-subtitle">
-            Tarifa horaria y capacidad de turno de cada área
+            Capacidad de turno de cada área
           </div>
         </div>
       </div>
@@ -45,19 +46,13 @@ export const CentrosTrabajoPage = () => {
         <div className="table-container">
           <table>
             <thead>
-              <tr><th>Centro</th><th>Tarifa por hora</th><th>Horas de turno</th><th></th></tr>
+              <tr><th>Centro</th><th>Costo por hora (planta)</th><th>Horas de turno</th><th></th></tr>
             </thead>
             <tbody>
               {(items || []).map(centro => (
                 <tr key={centro.id}>
                   <td>{centro.nombre}</td>
-                  <td>
-                    <input
-                      type="number" step="any" min="0" className="form-input" style={{ width: 140 }}
-                      value={valorDe(centro, 'tarifa_hora')}
-                      onChange={e => cambiar(centro, 'tarifa_hora', e.target.value)}
-                    />
-                  </td>
+                  <td>{formatCurrencyARS(centro.tarifa_hora)}</td>
                   <td>
                     <input
                       type="number" step="any" min="0" className="form-input" style={{ width: 120 }}
@@ -73,7 +68,6 @@ export const CentrosTrabajoPage = () => {
                           id: centro.id,
                           valores: {
                             nombre: centro.nombre,
-                            tarifa_hora: Number(valorDe(centro, 'tarifa_hora')),
                             horas_turno: Number(valorDe(centro, 'horas_turno')),
                             habilitado: centro.habilitado,
                           },
@@ -89,8 +83,9 @@ export const CentrosTrabajoPage = () => {
           </table>
         </div>
         <div className="card-footer" style={{ color: 'var(--gray-500)' }}>
-          Las tarifas arrancan en cero a propósito: poner un número inventado sería peor que dejarlo
-          vacío. Mientras estén en cero, el costo de mano de obra del reporte también es cero.
+          El costo por hora es el mismo para toda la planta y se calcula por mes en{' '}
+          <Link to="/configuracion-costos/mano-obra">Configuración de costos → Mano de obra</Link>.
+          Mientras no esté configurado vale cero, y el costo de mano de obra de los reportes también.
         </div>
       </div>
     </div>
