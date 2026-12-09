@@ -12,6 +12,7 @@ import { ProveedorEditPage } from './pages/proveedores/ProveedorEditPage';
 import { InsumosPage } from './pages/insumos/InsumosPage';
 import { InsumoCreatePage } from './pages/insumos/InsumoCreatePage';
 import { InsumoEditPage } from './pages/insumos/InsumoEditPage';
+import { PreciosPropuestosPage } from './pages/insumos/PreciosPropuestosPage';
 import { ProductosPage } from './pages/productos/ProductosPage';
 import { ProductoCreatePage } from './pages/productos/ProductoCreatePage';
 import { ProductoEditPage } from './pages/productos/ProductoEditPage';
@@ -91,6 +92,7 @@ function App() {
                     {/* INSUMOS */}
                     <Route path="/insumos"            element={<InsumosPage />} />
                     <Route path="/insumos/create"     element={<InsumoCreatePage />} />
+                    <Route path="/insumos/precios-propuestos" element={<PreciosPropuestosPage />} />
                     <Route path="/insumos/:id/edit"   element={<InsumoEditPage />} />
 
                     {/* PRODUCTOS */}

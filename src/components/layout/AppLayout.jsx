@@ -32,6 +32,7 @@ const NAV = [
   {
     label: 'Proveedores', icon: Truck, children: [
       { label: 'Insumos', to: '/insumos' },
+      { label: 'Precios propuestos', to: '/insumos/precios-propuestos' },
       { label: 'Proveedores', to: '/proveedores' },
       { label: 'Facturas/Gastos', to: '/ctacteprov' },
     ]

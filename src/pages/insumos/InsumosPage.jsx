@@ -31,7 +31,25 @@ export const InsumosPage = () => {
   if (error) return <ErrorState message={getErrorMessage(error)} onRetry={refetch} />;
 
   const columns = [
-    { accessorKey: 'nombre', header: 'Nombre' },
+    {
+      accessorKey: 'nombre', header: 'Nombre',
+      cell: ({ row }) => (
+        <span className="flex items-center gap-2">
+          {row.original.nombre}
+          {row.original.precio_propuesto_pendiente && (
+            <button
+              type="button"
+              className="badge badge-warning"
+              style={{ border: 0, cursor: 'pointer' }}
+              title="Hay un precio propuesto desde una compra, pendiente de aprobación"
+              onClick={() => navigate('/insumos/precios-propuestos')}
+            >
+              Precio propuesto
+            </button>
+          )}
+        </span>
+      ),
+    },
     { accessorKey: 'unidad_medida', header: 'Unidad de Medida' },
     {
       accessorKey: 'presentacion_cantidad', header: 'Presentación',
