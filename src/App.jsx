@@ -27,6 +27,7 @@ import { BienesPage } from './pages/configuracion-costos/BienesPage';
 import { ParametrosPage } from './pages/configuracion-costos/ParametrosPage';
 import { CierreMesPage } from './pages/configuracion-costos/CierreMesPage';
 import { PreciosSugeridosPage } from './pages/reportes/PreciosSugeridosPage';
+import { CostoProductoCapasPage } from './pages/reportes/CostoProductoCapasPage';
 import { MaquinariaPage } from './pages/maquinaria/MaquinariaPage';
 import { MaquinaCreatePage } from './pages/maquinaria/MaquinaCreatePage';
 import { MaquinaEditPage } from './pages/maquinaria/MaquinaEditPage';
@@ -118,6 +119,7 @@ function App() {
                     <Route path="/configuracion-costos/parametros" element={<ParametrosPage />} />
                     <Route path="/configuracion-costos/cierre" element={<CierreMesPage />} />
                     <Route path="/reportes/precios-sugeridos" element={<PreciosSugeridosPage />} />
+                    <Route path="/reportes/costo-producto/:id" element={<CostoProductoCapasPage />} />
                     <Route path="/maquinaria"             element={<MaquinariaPage />} />
                     <Route path="/maquinaria/create"      element={<MaquinaCreatePage />} />
                     <Route path="/maquinaria/:id/edit"    element={<MaquinaEditPage />} />

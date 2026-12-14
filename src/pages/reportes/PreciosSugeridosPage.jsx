@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { AlertTriangle } from 'lucide-react';
 import { MesSelector } from '../../components/costos/MesCostos';
-import { mesActual } from '../configuracion-costos/manoObra';
+import { filtrarFinales, urlDetalleCosto, useFiltroReporte } from '../../components/costos/reporteCostos';
+import { IncluirIntermedios, NombreProducto } from '../../components/costos/FiltroFinales';
 import { DataGrid } from '../../components/grid/DataGrid';
 import { ErrorState } from '../../components/ui';
 import { useFetch } from '../../hooks';
@@ -22,12 +23,15 @@ const Diferencia = ({ value }) => {
 const precioLocal = (precio) => (precio == null ? '—' : formatCurrencyARS(precio));
 
 export const PreciosSugeridosPage = () => {
-  const [periodo, setPeriodo] = useState(mesActual);
+  const navigate = useNavigate();
+  const { periodo, setPeriodo, intermedios, setIntermedios } = useFiltroReporte();
   const { data, loading, error, refetch } = useFetch(`/costos/precios-sugeridos?periodo=${periodo}`);
 
   if (error) return <ErrorState message={getErrorMessage(error)} onRetry={refetch} />;
 
-  const filas = data || [];
+  // Solo los productos finales, salvo que se pidan los intermedios
+  // (detalle-costo-capas-producto-final D6); el conteo y el export, sobre lo visible.
+  const filas = filtrarFinales(data || [], intermedios);
   const debajo = filas.filter(f => f.debajo_sugerido).length;
   const cerrado = filas.some(f => f.cerrado);
 
@@ -35,8 +39,11 @@ export const PreciosSugeridosPage = () => {
     {
       accessorKey: 'producto_nombre', header: 'Producto',
       cell: ({ row }) => (
-        <span style={row.original.debajo_sugerido ? { color: 'var(--danger)', fontWeight: 600 } : undefined}>
-          {row.original.producto_nombre}
+        <span>
+          <NombreProducto
+            fila={row.original}
+            style={row.original.debajo_sugerido ? { color: 'var(--danger)', fontWeight: 600 } : undefined}
+          />
           {row.original.pendientes.length > 0 && (
             <span title={row.original.pendientes.join('\n')} style={{ marginLeft: 6, color: 'var(--warning)' }}>
               <AlertTriangle size={14} style={{ verticalAlign: 'middle' }} />
@@ -78,6 +85,8 @@ export const PreciosSugeridosPage = () => {
       <DataGrid
         columns={columns} data={filas} loading={loading} rowKey="producto_id"
         title="Precios sugeridos" showExport emptyText="No hay productos habilitados"
+        actions={<IncluirIntermedios value={intermedios} onChange={setIntermedios} />}
+        onRowClick={f => navigate(urlDetalleCosto(f.producto_id, { periodo, intermedios, desde: 'precios-sugeridos' }))}
       />
     </div>
   );
