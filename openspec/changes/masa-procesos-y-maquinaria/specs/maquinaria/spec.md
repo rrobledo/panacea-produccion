@@ -27,11 +27,19 @@ The system SHALL allow defining, for each proceso, an ordered list of operacione
 - **THEN** the system SHALL emit the orden and SHALL flag that operación as unresolvable, naming the requirement it could not satisfy
 
 ### Requirement: Cálculo de bachas
-The system SHALL compute, for each operación of an orden, the number of bachas as `techo(cantidad ÷ capacidad_maquina)` and the occupied time as `bachas × (minutos_setup + minutos_por_bacha) + minutos_limpieza`.
+The system SHALL compute, for each operación of an orden, the number of bachas as `techo(cantidad ÷ capacidad_maquina)` and the occupied time as `bachas × (minutos_setup + minutos_por_bacha) + minutos_por_unidad × unidades + minutos_limpieza`, where `unidades` are the pieces the orden cuts or makes, never its kilos. When the pieces cannot be counted, the system SHALL use the lote quantity. When the lote is in units and the máquina capacity is in kilos, `cantidad` SHALL be the weight of the lote, from the `gramaje_g` of the salida or, without it, the product's `peso_unitario_g`.
+
+#### Scenario: Lote en unidades en una máquina en kilos
+- **WHEN** a lote of 250 units of 80 g goes through a sobadora of 2 kg capacity
+- **THEN** the system SHALL compute 10 bachas from its 20 kg, not 125
 
 #### Scenario: Un lote que no entra en una bacha
 - **WHEN** an orden requires 162 kg on a máquina of 60 kg capacity with 5 minutes of setup, 12 minutes per bacha, and 10 minutes of cleaning
 - **THEN** the system SHALL compute 3 bachas and 61 minutes of occupancy, not 40
+
+#### Scenario: Minutos por unidad de una orden
+- **WHEN** an orden amasa 162 kg to cut 100 units and an operación declares 1 `minutos_por_unidad`
+- **THEN** the system SHALL add 100 minutes to that operación, not 162, and SHALL still compute its bachas from the 162 kg
 
 #### Scenario: Bachas visibles en la orden
 - **WHEN** a user opens or prints an orden de producción
