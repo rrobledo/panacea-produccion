@@ -45,7 +45,7 @@ export const CostosMateriaPrimaDetailPage = () => {
       <div className="card" style={{ marginBottom: 16 }}>
         <div className="card-body grid-3">
           <Stat label="Lote Producción" value={data?.lote_produccion} />
-          <Stat label="Tiempo Producción" value={data?.tiempo_produccion} />
+          <Stat label="Tiempo Producción (min)" value={data?.tiempo_produccion} />
           <Stat label="Precio Actual" value={formatCurrencyARS(data?.precio_actual)} />
           <Stat label="Costo MP" value={formatCurrencyARS(data?.costo_unitario_mp)} />
           <Stat label="Costo MO" value={formatCurrencyARS(data?.costo_unitario_mo)} />

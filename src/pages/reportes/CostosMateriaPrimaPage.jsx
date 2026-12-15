@@ -17,7 +17,7 @@ export const CostosMateriaPrimaPage = () => {
   const columns = [
     { accessorKey: 'producto_nombre', header: 'Producto' },
     { accessorKey: 'lote_produccion', header: 'Lote Producción' },
-    { accessorKey: 'tiempo_produccion', header: 'Tiempo Producción' },
+    { accessorKey: 'tiempo_produccion', header: 'Tiempo Producción (min)' },
     { accessorKey: 'precio_actual', header: 'Precio Venta', ...money },
     { accessorKey: 'costo_unitario_mp', header: 'Costo MP', ...money },
     { accessorKey: 'margen_utilidad', header: 'Margen Utilidad MP', cell: ({ getValue }) => formatPercent(getValue()) },

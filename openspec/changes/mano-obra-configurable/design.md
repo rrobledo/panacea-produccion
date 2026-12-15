@@ -66,7 +66,7 @@ Devuelve un dataclass `ManoObraPeriodo` con todo lo anterior, más el detalle po
 
 - `costeo_service.get_cost_by_product`:
   - `mo = await mano_obra_service.resolver(session, periodo_actual())`
-  - `costo_mo = prod.tiempo_produccion × mo.costo_hora`
+  - `costo_mo = prod.tiempo_produccion / 60 × mo.costo_hora` (`tiempo_produccion` son minutos por lote)
   - Si `not mo.configurado`, se agrega `"Mano de obra sin configurar"` a `pendientes_costeo`.
   - `get_all_cost` y `get_precio_productos` resuelven el mes una sola vez y se lo pasan (parámetro opcional `mano_obra`), para no repetir la consulta por producto.
 - `costeo_grafo_service.costo_de_articulo` recibe el `costo_hora`, una sola vez por llamada raíz y propagado en la recursión, en lugar de `_tarifas_de_centro`. Si la mano de obra no está configurada, agrega el mismo pendiente.

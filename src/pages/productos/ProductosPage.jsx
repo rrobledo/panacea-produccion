@@ -39,7 +39,7 @@ export const ProductosPage = () => {
     { accessorKey: 'categoria', header: 'Categoría' },
     { accessorKey: 'lote_produccion', header: 'Lote Producción' },
     { accessorKey: 'unidad_medida', header: 'Medida' },
-    { accessorKey: 'tiempo_produccion', header: 'Tiempo Producción' },
+    { accessorKey: 'tiempo_produccion', header: 'Tiempo Producción (min)' },
     { accessorKey: 'habilitado', header: 'Habilitado', cell: ({ getValue }) => getValue() ? <Check size={16} color="var(--success)" /> : null },
     { accessorKey: 'is_producto', header: 'Producto Final', cell: ({ getValue }) => getValue() ? <Check size={16} color="var(--success)" /> : null },
     { accessorKey: 'prioridad', header: 'Prioridad' },

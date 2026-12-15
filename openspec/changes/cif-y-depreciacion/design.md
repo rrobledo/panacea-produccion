@@ -68,8 +68,8 @@ La migración siembra los ítems sugeridos por la propuesta, sin importes: Alqui
 ### D3. Uso en el costeo
 
 - **Costeo clásico:**
-  - `costo_fab = tiempo_produccion × cif.tasa_hora`;
-  - `lotes_mensuales = int(horas_normales / tiempo_produccion)` (0 si alguno es 0);
+  - `costo_fab = tiempo_produccion / 60 × cif.tasa_hora` (`tiempo_produccion` son minutos por lote);
+  - `lotes_mensuales = int(horas_normales / (tiempo_produccion / 60))` (0 si alguno es 0);
   - `total_utilidad_mensual = prod_utilidad_mensual - (total_cif + total_depreciacion)`;
   - `utilidad_mensual` usa el mismo total.
 - **Costeo por procesos:** `CostoArticulo.costo_maquina` pasa a `costo_cif = minutos_operario ÷ 60 × tasa_hora`. `_minutos_de_maquina` deja de sumar costo; se conserva solo para la carga de máquinas.
