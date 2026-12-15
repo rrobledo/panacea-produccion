@@ -85,6 +85,7 @@ export const ProcesoForm = ({ initialData, onSubmit, onCancel, saving }) => {
       capacidad_minima: o.capacidad_minima === '' || o.capacidad_minima == null ? null : Number(o.capacidad_minima),
       minutos_por_bacha: Number(o.minutos_por_bacha || 0),
       minutos_por_unidad: Number(o.minutos_por_unidad || 0),
+      unidades_por_bandeja: Number(o.unidades_por_bandeja) || null,
       requiere_operario: !!o.requiere_operario,
       puede_solapar: !!o.puede_solapar,
     })),

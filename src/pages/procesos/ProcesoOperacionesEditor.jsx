@@ -9,7 +9,7 @@ import { TIPOS_MAQUINA } from '../maquinaria/constants';
 
 const OPERACION_VACIA = {
   nombre: '', maquina_tipo: 'AMASADORA', capacidad_minima: '',
-  minutos_por_bacha: 0, minutos_por_unidad: 0, requiere_operario: true, puede_solapar: false,
+  minutos_por_bacha: 0, minutos_por_unidad: 0, unidades_por_bandeja: '', requiere_operario: true, puede_solapar: false,
 };
 
 export const ProcesoOperacionesEditor = ({ operaciones, onChange, disabled }) => {
@@ -42,6 +42,7 @@ export const ProcesoOperacionesEditor = ({ operaciones, onChange, disabled }) =>
                 <th style={{ textAlign: 'right' }}>Capacidad mínima</th>
                 <th style={{ textAlign: 'right' }}>Min. por bacha</th>
                 <th style={{ textAlign: 'right' }}>Min. por unidad</th>
+                <th style={{ textAlign: 'right' }}>Un. por bandeja</th>
                 <th>Operario</th>
                 <th />
               </tr>
@@ -88,6 +89,14 @@ export const ProcesoOperacionesEditor = ({ operaciones, onChange, disabled }) =>
                   </td>
                   <td>
                     <input
+                      type="number" min="0" step="any" className="form-input" style={{ width: 100 }}
+                      placeholder="—"
+                      value={o.unidades_por_bandeja ?? ''}
+                      onChange={e => actualizar(i, 'unidades_por_bandeja', e.target.value)}
+                    />
+                  </td>
+                  <td>
+                    <input
                       type="checkbox" checked={!!o.requiere_operario}
                       onChange={e => actualizar(i, 'requiere_operario', e.target.checked)}
                     />
@@ -104,7 +113,7 @@ export const ProcesoOperacionesEditor = ({ operaciones, onChange, disabled }) =>
         )}
       </div>
       <div className="card-footer">
-        <Field label="" hint="Destildar «Operario» en la fermentación: la cámara ocupa máquina pero no consume mano de obra." />
+        <Field label="" hint="Destildar «Operario» en la fermentación: la cámara ocupa máquina pero no consume mano de obra. «Un. por bandeja» sólo hace falta en las máquinas que se miden en bandejas, como el horno." />
       </div>
     </div>
   );

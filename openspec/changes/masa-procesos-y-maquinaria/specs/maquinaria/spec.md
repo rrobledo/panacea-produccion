@@ -33,6 +33,10 @@ The system SHALL compute, for each operación of an orden, the number of bachas 
 - **WHEN** a lote of 250 units of 80 g goes through a sobadora of 2 kg capacity
 - **THEN** the system SHALL compute 10 bachas from its 20 kg, not 125
 
+#### Scenario: Horno medido en bandejas
+- **WHEN** an operación declares 56 `unidades_por_bandeja` and 250 units go through an horno of 15 bandejas
+- **THEN** the system SHALL compute 1 bacha, because 840 units fit in each one
+
 #### Scenario: Un lote que no entra en una bacha
 - **WHEN** an orden requires 162 kg on a máquina of 60 kg capacity with 5 minutes of setup, 12 minutes per bacha, and 10 minutes of cleaning
 - **THEN** the system SHALL compute 3 bachas and 61 minutes of occupancy, not 40
