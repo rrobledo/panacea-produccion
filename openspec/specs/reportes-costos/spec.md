@@ -46,7 +46,7 @@ The system SHALL display a read-only list of current product pricing and margins
 - **THEN** the system SHALL display Producto, Precio VA/CP, Costo MP/Fabricación/Total, and Ganancia columns with currency values formatted as Argentine pesos
 
 ### Requirement: Estimaciones Report
-The system SHALL display a read-only list of product cost/price estimates (`GET /costos/precio_productos`) filterable by Año and Mes, with functioning filters.
+The system SHALL display a read-only list of product cost/price estimates (`GET /costos/precio_productos`) filterable by Año and Mes, with functioning filters. By default the list SHALL show only final products (naturaleza Terminado), with an *Incluir intermedios* option to also show semielaborados, and each product SHALL open its layered cost detail for the selected month.
 
 #### Scenario: View estimates
 - **WHEN** a user opens "Estimaciones"
@@ -55,6 +55,18 @@ The system SHALL display a read-only list of product cost/price estimates (`GET 
 #### Scenario: Apply a filter
 - **WHEN** a user changes the Año or Mes filter
 - **THEN** the system SHALL refetch and re-render the list scoped to that filter
+
+#### Scenario: Only final products by default
+- **WHEN** a user opens "Estimaciones"
+- **THEN** products whose naturaleza is Semielaborado SHALL NOT be listed, and the export SHALL contain only the listed products
+
+#### Scenario: Include intermediates
+- **WHEN** a user turns on *Incluir intermedios*
+- **THEN** the list SHALL also show the semielaborados, marked as intermediates
+
+#### Scenario: Open the cost detail
+- **WHEN** a user clicks a product in "Estimaciones" with a month selected
+- **THEN** the system SHALL open that product's layered cost detail for the same month
 
 ### Requirement: Costo Materia Prima Report
 The system SHALL display a read-only list of raw-material cost analysis per product, with a detail drill-down per product.
