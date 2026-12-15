@@ -127,7 +127,7 @@ export const RelevamientoMasaPage = () => {
                 <th>Gramaje (g)</th>
                 <th>Merma división (%)</th>
                 <th>Rendimiento horno (%)</th>
-                <th>Minutos de formado</th>
+                <th>Minutos de formado (lote completo)</th>
               </tr>
             </thead>
             <tbody>

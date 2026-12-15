@@ -184,7 +184,7 @@ export const ProcesoLineasEditor = ({ lineas, onChange, disabled }) => {
               />
             </Field>
 
-            <Field label="Minutos directos" hint="Mano de obra sólo de esta rama" size="xs">
+            <Field label="Minutos directos" hint="Por el lote completo, sólo de esta rama" size="xs">
               <input
                 type="number" className="form-input" value={linea.minutos_directos ?? 0}
                 onChange={e => actualizar('minutos_directos', e.target.value)}

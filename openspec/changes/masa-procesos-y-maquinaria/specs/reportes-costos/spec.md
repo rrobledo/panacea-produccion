@@ -35,6 +35,14 @@ The system SHALL derive the labour cost of a branch from its `minutos_directos` 
 - **WHEN** a branch declares 90 minutes of `minutos_directos` at a centro whose rate is $4.500 per hour
 - **THEN** the system SHALL add $6.750 of labour cost to that branch
 
+#### Scenario: Minutos de formado por el lote completo
+- **WHEN** a SALIDA counted in units has a `gramaje_g` of 360, declares 90 `minutos_directos`, and its proceso has a `lote_referencia` of 162 kg
+- **THEN** the system SHALL treat those minutes as the time for the whole lote made into that producto, SHALL divide their cost by the 450 units it yields, and SHALL NOT charge them to the other salidas
+
+#### Scenario: Minutos por unidad de una operación
+- **WHEN** an operación with `requiere_operario = true` declares `minutos_por_unidad`
+- **THEN** the system SHALL multiply them by the units the lote yields, not by its kilos
+
 #### Scenario: Fermentación sin operario
 - **WHEN** an operación occupies the cámara for 90 minutes with `requiere_operario = false`
 - **THEN** the system SHALL add the cámara's machine cost and no labour cost
